@@ -1,0 +1,64 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        ports:
+            - '${APP_PORT:-8000}:8000'
+        volumes:
+            - '.:/var/www/html'
+        environment:
+            XDEBUG_MODE: '${XDEBUG_MODE:-off}'
+        networks:
+            - app-network
+        depends_on:
+            mysql:
+                condition: service_healthy
+        restart: unless-stopped
+
+    scheduler:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        command: ['php', 'artisan', 'schedule:work']
+        volumes:
+            - '.:/var/www/html'
+        environment:
+            XDEBUG_MODE: '${XDEBUG_MODE:-off}'
+        networks:
+            - app-network
+        depends_on:
+            mysql:
+                condition: service_healthy
+        restart: unless-stopped
+
+    mysql:
+        image: 'mysql:8.4'
+        ports:
+            - '${FORWARD_DB_PORT:-3306}:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_DATABASE: '${DB_DATABASE}'
+            MYSQL_USER: '${DB_USERNAME}'
+            MYSQL_PASSWORD: '${DB_PASSWORD}'
+        volumes:
+            - 'sail-mysql:/var/lib/mysql'
+        networks:
+            - app-network
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-p${DB_PASSWORD}"]
+            retries: 10
+            timeout: 5s
+            start_period: 20s
+
+networks:
+    app-network:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 10.250.250.0/24
+
+volumes:
+    sail-mysql:
+        driver: local

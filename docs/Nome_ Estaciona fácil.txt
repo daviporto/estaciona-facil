@@ -1,0 +1,32 @@
+﻿Nome: Estaciona fácil 
+
+
+Integrantes: Davi Araújo, Douglas Rodrigues(CEO)
+
+
+
+
+Problema: Atualmente, Belo Horizonte possui cerca de 101.068 vagas, segundo o site da Prefeitura de Belo Horizonte,  para estacionamento rotativo, que são utilizadas por condutores diariamente; entretanto, o sistema é confuso e complexo, fazendo com que muitos condutores tenham problemas em achar as vagas e acabem tomando multas. Pelo menos 70 mil motoristas foram multados em Belo Horizonte nos primeiros quatro meses deste ano segundo jonal da Itatiaia.
+
+
+        A dificuldade se encontra em 2 momentos: primeiro, na localização de vagas disponíveis, devido à frota de 2,6 milhões de veículos trafegando diariamente por Belo Horizonte, e o sistema gera cerca de 104 mil vagas. No segundo momento , muitos cidadãos não conseguem utilizar o sistema de forma satisfatória, seja por problemas técnicos de instabilidade na rede, esquecimento ou parco entendimento das regras vigentes, também por esquecimento de reativação.
+
+
+        A exigência de aplicativos, aliada à falta de tolerância de tempo, faz com que erros simples de usabilidade se transformem em infrações gravíssimas. Considerando que a frota da capital ultrapassa 2,6 milhões de veículos e o sistema gera cerca de 104 mil oportunidades de estacionamento por dia, estima-se que entre 200 mil e 300 mil motoristas sofram diretamente com autuações e risco de reboque anualmente, além de milhares de condutores, idosos e entregadores que lidam com o estresse diário ao tentar utilizar o sistema.
+
+
+        Isso é um problema com relevância significativa porque, além do prejuízo financeiro de R$ 195,23 da multa, o condutor corre o risco de ter o veículo rebocado para um pátio do Detran, o que pode gerar mais custos adicionais com diárias e taxas, além da dor de cabeça do deslocamento para recuperar o veículo. Outro agravante, por se tratar de uma multa grave, é que essa infração gera 5 pontos na carteira do condutor, se este for reincidente, podendo levar à suspensão da habilitação.
+
+
+
+
+4) Três indícios de que esse é um problema real (Item 4):
+
+
+        Alto volume de autuações por erros operacionais: Em apenas quatro meses, mais de 70 mil motoristas foram multados no rotativo de BH. A fiscalização aponta que a maioria das infrações não ocorre por má-fé, mas por falhas na hora de usar os aplicativos, como digitar um número da placa errado ou esquecer de apertar o botão de ativação assim que se estaciona.  
+
+
+Instabilidade tecnológica que penaliza o motorista: Embora existam vários aplicativos credenciados, todos dependem de um sistema central da prefeitura (Prodabel). Quando ocorrem falhas ou instabilidade nesses servidores, o usuário fica impedido de pagar pela vaga, mas a fiscalização eletrônica feita por viaturas com câmeras continua operando e multando quem está estacionado.  
+
+
+Prejuízo direto ao comércio local: A dor de cabeça e o medo das multas estão afastando os consumidores do comércio de rua. Pesquisas do setor varejista (Fecomércio-MG) revelam que a dificuldade e o custo para estacionar são considerados pelos lojistas como os maiores vilões do trânsito na cidade, impactando negativamente a atração de clientes e o faturamento das lojas.

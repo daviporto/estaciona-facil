@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta de Valor · Estaciona Fácil</title>
+<style>
+  :root{
+    --azul-900:#0b2545;
+    --azul-700:#13315c;
+    --azul-500:#1d5f9e;
+    --azul-100:#e8f1fa;
+    --verde-600:#1f9d76;
+    --verde-100:#e4f6ef;
+    --laranja-600:#e07a1f;
+    --laranja-100:#fdf0e2;
+    --vermelho-600:#c2453f;
+    --vermelho-100:#fbeceb;
+    --cinza-50:#f7f9fc;
+    --cinza-200:#e2e8f0;
+    --cinza-600:#5a6b7f;
+    --sombra:0 8px 28px rgba(11,37,69,.08);
+    --raio:18px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1100px 500px at 100% -10%, #dcebfa 0%, transparent 60%),
+      radial-gradient(900px 450px at -10% 110%, #e6f6ef 0%, transparent 60%),
+      var(--cinza-50);
+    color:var(--azul-900);
+    line-height:1.55;
+    padding:32px 20px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto}
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:linear-gradient(135deg, var(--azul-900) 0%, var(--azul-500) 100%);
+    color:#fff;
+    border-radius:26px;
+    padding:38px 34px;
+    box-shadow:0 18px 44px rgba(11,37,69,.22);
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    width:420px;height:420px;
+    right:-140px;top:-180px;
+    background:radial-gradient(circle, rgba(255,255,255,.16) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .tag{
+    display:inline-block;
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.28);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  header h1{
+    font-size:clamp(1.6rem, 3.4vw, 2.35rem);
+    line-height:1.18;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+  header h1 span{color:#8fd3ff}
+  header p{
+    margin-top:12px;
+    max-width:720px;
+    color:#cfdff0;
+    font-size:1rem;
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+    margin-top:22px;font-size:.86rem;color:#b9cfe6;
+  }
+  .meta strong{color:#fff;font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  .section-title{
+    display:flex;align-items:center;gap:12px;
+    margin:44px 0 18px;
+    font-size:1.18rem;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .section-title::before{
+    content:"";
+    width:6px;height:26px;border-radius:99px;
+    background:linear-gradient(180deg,var(--azul-500),var(--verde-600));
+  }
+  .section-title small{
+    font-weight:500;color:var(--cinza-600);font-size:.85rem;
+  }
+
+  /* ---------- CANVAS GRID ---------- */
+  .canvas{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    align-items:start;
+  }
+
+  .panel{
+    border-radius:var(--raio);
+    padding:26px 24px;
+    box-shadow:var(--sombra);
+    border:1px solid var(--cinza-200);
+    background:#fff;
+  }
+
+  .panel.value{
+    background:linear-gradient(180deg,#f4f9ff 0%, #ffffff 42%);
+    border-color:#cfe0f2;
+  }
+  .panel.customer{
+    background:linear-gradient(180deg,#f2fbf6 0%, #ffffff 42%);
+    border-color:#c9e9d9;
+  }
+
+  .panel-head{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:20px;
+    padding-bottom:16px;
+    border-bottom:1px dashed var(--cinza-200);
+  }
+  .badge-icon{
+    flex:0 0 auto;
+    width:46px;height:46px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    font-size:1.25rem;
+    color:#fff;
+  }
+  .value .badge-icon{background:linear-gradient(135deg,var(--azul-700),var(--azul-500))}
+  .customer .badge-icon{background:linear-gradient(135deg,var(--verde-600),#37b98d)}
+
+  .panel-head h2{
+    font-size:1.05rem;font-weight:800;letter-spacing:-.01em;
+  }
+  .panel-head p{
+    font-size:.8rem;color:var(--cinza-600);font-weight:500;
+  }
+
+  /* ---------- BLOCOS INTERNOS ---------- */
+  .block{
+    border-radius:14px;
+    padding:16px 16px 14px;
+    margin-bottom:14px;
+    border:1px solid transparent;
+  }
+  .block:last-child{margin-bottom:0}
+
+  .block h3{
+    display:flex;align-items:center;gap:8px;
+    font-size:.83rem;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+  .block h3 .dot{
+    width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+  }
+
+  .block ul{list-style:none;display:grid;gap:8px}
+  .block li{
+    position:relative;
+    padding-left:20px;
+    font-size:.875rem;
+    color:#33465c;
+  }
+  .block li::before{
+    content:"";
+    position:absolute;left:0;top:.55em;
+    width:7px;height:7px;
+    border-radius:2px;
+    transform:rotate(45deg);
+  }
+  .block li strong{color:var(--azul-900);font-weight:700}
+
+  /* cores por bloco */
+  .b-prod{background:var(--azul-100);border-color:#cfe0f2}
+  .b-prod h3{color:var(--azul-700)}
+  .b-prod li::before{background:var(--azul-500)}
+
+  .b-relief{background:var(--verde-100);border-color:#c9e9d9}
+  .b-relief h3{color:#157a5b}
+  .b-relief li::before{background:var(--verde-600)}
+
+  .b-gain{background:#fff8ec;border-color:#f3e0c2}
+  .b-gain h3{color:#a96411}
+  .b-gain li::before{background:var(--laranja-600)}
+
+  .b-jobs{background:var(--azul-100);border-color:#cfe0f2}
+  .b-jobs h3{color:var(--azul-700)}
+  .b-jobs li::before{background:var(--azul-500)}
+
+  .b-pains{background:var(--vermelho-100);border-color:#f2d3d1}
+  .b-pains h3{color:var(--vermelho-600)}
+  .b-pains li::before{background:var(--vermelho-600)}
+
+  .b-gains{background:var(--verde-100);border-color:#c9e9d9}
+  .b-gains h3{color:#157a5b}
+  .b-gains li::before{background:var(--verde-600)}
+
+  /* ---------- EVIDÊNCIAS ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+    margin-top:6px;
+  }
+  .stat{
+    background:#fff;
+    border:1px solid var(--cinza-200);
+    border-left:5px solid var(--azul-500);
+    border-radius:14px;
+    padding:16px 18px;
+    box-shadow:var(--sombra);
+  }
+  .stat b{
+    display:block;
+    font-size:1.5rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:var(--azul-700);
+  }
+  .stat span{
+    font-size:.8rem;
+    color:var(--cinza-600);
+    font-weight:500;
+  }
+
+  /* ---------- FIT ---------- */
+  .fit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;
+  }
+  .fit-card{
+    background:#fff;
+    border:1px solid var(--cinza-200);
+    border-radius:var(--raio);
+    padding:22px;
+    box-shadow:var(--sombra);
+    position:relative;
+    overflow:hidden;
+  }
+  .fit-card::before{
+    content:"";
+    position:absolute;inset:0 auto 0 0;
+    width:5px;
+    background:linear-gradient(180deg,var(--azul-500),var(--verde-600));
+  }
+  .fit-card h3{
+    font-size:.95rem;
+    font-weight:800;
+    margin-bottom:8px;
+    color:var(--azul-700);
+  }
+  .fit-card p{font-size:.875rem;color:#42566d}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:46px;
+    text-align:center;
+    font-size:.8rem;
+    color:var(--cinza-600);
+    border-top:1px solid var(--cinza-200);
+    padding-top:22px;
+  }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width:900px){
+    .canvas{grid-template-columns:1fr}
+    header{padding:30px 24px}
+  }
+  @media (max-width:480px){
+    body{padding:18px 12px 48px}
+    .panel{padding:20px 16px}
+    .block{padding:14px 13px}
+  }
+
+  /* ---------- IMPRESSÃO ---------- */
+  @media print{
+    body{background:#fff;padding:0}
+    header{box-shadow:none;border-radius:0}
+    .panel,.stat,.fit-card{box-shadow:none;break-inside:avoid}
+    .canvas{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <span class="tag">Value Proposition Canvas</span>
+    <h1>Estaciona Fácil <span>·</span> Proposta de Valor</h1>
+    <p>Automação inteligente do estacionamento rotativo de Belo Horizonte: o fim das multas por esquecimento durante reuniões e das falhas de aplicativo.</p>
+    <div class="meta">
+      <div><strong>Segmento:</strong> Funcionários de escritório que vão de carro ao trabalho</div>
+      <div><strong>Integrantes:</strong> Davi Araújo · Douglas Rodrigues (CEO)</div>
+      <div><strong>Cidade:</strong> Belo Horizonte / MG</div>
+    </div>
+  </header>
+
+  <!-- ================= CANVAS ================= -->
+  <h2 class="section-title">O Canvas <small>Mapa de Valor × Perfil do Cliente</small></h2>
+
+  <div class="canvas">
+
+    <!-- ---------- MAPA DE VALOR ---------- -->
+    <section class="panel value">
+      <div class="panel-head">
+        <div class="badge-icon">◆</div>
+        <div>
+          <h2>Mapa de Valor</h2>
+          <p>O que o Estaciona Fácil entrega</p>
+        </div>
+      </div>
+
+      <div class="block b-prod">
+        <h3><span class="dot" style="background:var(--azul-500)"></span> 4. Produtos e Serviços</h3>
+        <ul>
+          <li><strong>Aplicativo e plataforma Estaciona Fácil</strong> para gestão automatizada do estacionamento rotativo em BH.</li>
+          <li><strong>Ativação e renovação automática / agendada</strong>: o sistema gerencia os créditos e renova a permanência conforme as regras da via, sem ação manual no meio de uma reunião.</li>
+          <li><strong>Mapa colaborativo e preditivo de vagas</strong> por faixa de horário e tempo de permanência (2h, 5h etc.).</li>
+          <li><strong>Processamento em nuvem (offline-first)</strong>: a renovação fica salva no servidor, sem depender do sinal do celular no minuto do vencimento.</li>
+        </ul>
+      </div>
+
+      <div class="block b-relief">
+        <h3><span class="dot" style="background:var(--verde-600)"></span> 5. Aliviadores das Dores</h3>
+        <ul>
+          <li><strong>Fim das multas por esquecimento:</strong> substitui os despertadores manuais — silenciados em reuniões — por automação de renovação e alertas inteligentes integrados à rotina de trabalho.</li>
+          <li><strong>Mitigação de falhas de conexão e travamentos:</strong> como a regra de renovação e a carteira digital ficam pré-configuradas no servidor, o motorista não é penalizado porque o app travou ou não confirmou o pagamento.</li>
+          <li><strong>Menos ansiedade e distração no expediente:</strong> elimina a necessidade de monitorar grupos de WhatsApp da empresa ou interromper reuniões para atualizar o rotativo.</li>
+        </ul>
+      </div>
+
+      <div class="block b-gain">
+        <h3><span class="dot" style="background:var(--laranja-600)"></span> 6. Criadores de Ganhos</h3>
+        <ul>
+          <li><strong>Custo-benefício superior ao mensalista:</strong> entrega a tranquilidade de um estacionamento privado por uma fração do valor, mantendo o uso das vagas públicas rotativas.</li>
+          <li><strong>Otimização do tempo matinal:</strong> o mapa de calor de ocupação indica onde há vagas livres em tempo real, reduzindo o tempo rodando quarteirões.</li>
+          <li><strong>Experiência simplificada de recarga:</strong> interface intuitiva com débito automático em carteira digital, Pix ou cartão pré-autorizado, eliminando a dificuldade de encontrar aplicativos e inserir créditos manualmente.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- PERFIL DO CLIENTE ---------- -->
+    <section class="panel customer">
+      <div class="panel-head">
+        <div class="badge-icon">●</div>
+        <div>
+          <h2>Perfil do Cliente</h2>
+          <p>Funcionários de escritório em BH</p>
+        </div>
+      </div>
+
+      <div class="block b-jobs">
+        <h3><span class="dot" style="background:var(--azul-500)"></span> Tarefas do Cliente</h3>
+        <ul>
+          <li>Deslocar-se diariamente da Região Metropolitana ou de bairros distantes (Vespasiano, Contagem, Betim, Tirol, Lajedo) para trabalhar em regiões comerciais de BH (Savassi, Funcionários).</li>
+          <li>Encontrar uma vaga rotativa próxima ao escritório logo no início da manhã.</li>
+          <li>Controlar o tempo de expiração da vaga (2h ou 5h) e renovar o rotativo ao longo do expediente <em>sem interromper reuniões ou perder o foco no trabalho</em>.</li>
+        </ul>
+      </div>
+
+      <div class="block b-pains">
+        <h3><span class="dot" style="background:var(--vermelho-600)"></span> Dores</h3>
+        <ul>
+          <li><strong>Esquecimento constante</strong> de ativar ou renovar o rotativo durante reuniões longas e tarefas urgentes — multas frequentes (2 a 4 no mesmo ano ou no mesmo mês).</li>
+          <li><strong>Métodos paliativos ineficazes:</strong> despertadores silenciados ou ignorados no susto e grupos de mensagens entre colegas avisando sobre a fiscalização.</li>
+          <li><strong>Instabilidade tecnológica:</strong> apps que não abrem, travam, não carregam o tempo restante ou falham na confirmação do pagamento.</li>
+          <li><strong>Estresse diário e perda de foco:</strong> ficar olhando o relógio a todo momento e sair de casa entre 5h e 7h só para conseguir vaga.</li>
+          <li><strong>Abandono do carro</strong> (migrando à força para ônibus, metrô ou aplicativos) ou custo alto de estacionamentos mensalistas privados em busca de paz de espírito.</li>
+        </ul>
+      </div>
+
+      <div class="block b-gains">
+        <h3><span class="dot" style="background:var(--verde-600)"></span> Ganhos</h3>
+        <ul>
+          <li>Trabalhar e participar de reuniões com <strong>total concentração</strong>, sem interromper atividades para checar o relógio ou validar o aplicativo.</li>
+          <li><strong>Economia direta:</strong> eliminar multas recorrentes (R$ 195,23) e evitar o alto custo de estacionamentos mensalistas particulares.</li>
+          <li><strong>Confiabilidade no processamento:</strong> certeza de que o veículo está regularizado mesmo quando o sinal dentro do prédio oscila.</li>
+          <li><strong>Previsibilidade na localização de vagas</strong> — especialmente as de maior duração (5 horas) — sem precisar rodar quarteirões.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= EVIDÊNCIAS ================= -->
+  <h2 class="section-title">Evidências das Entrevistas <small>6 funcionários de escritório ouvidos</small></h2>
+
+  <div class="stats">
+    <div class="stat"><b>5 de 6</b><span>entrevistados já foram multados diretamente por esquecimento durante reuniões ou tarefas urgentes</span></div>
+    <div class="stat"><b>4 multas</b><span>acumuladas por um único entrevistado em razão de falha na renovação</span></div>
+    <div class="stat"><b>R$ 195,23</b><span>valor de cada multa, além de 5 pontos na CNH e risco de reboque</span></div>
+    <div class="stat"><b>5h às 7h</b><span>horário de saída de casa apenas para conseguir uma vaga rotativa</span></div>
+  </div>
+
+  <!-- ================= FIT ================= -->
+  <h2 class="section-title">Enquadramento nos Tipos de Ajuste <small>Fit</small></h2>
+
+  <div class="fit-grid">
+    <article class="fit-card">
+      <h3>1. Ajuste Problema-Solução</h3>
+      <p>Confirmado pelas entrevistas: os funcionários de escritório têm a tarefa crítica de manter o carro regularizado enquanto trabalham, sofrem severamente com multas por esquecimento em reuniões e com falhas de aplicativo — e a proposta de automação ataca diretamente essa dor.</p>
+    </article>
+
+    <article class="fit-card">
+      <h3>2. Ajuste Produto-Mercado</h3>
+      <p>Forte potencial de tração: a dor atual é tão aguda que já força motoristas a abandonarem o carro ou a pagarem caro por estacionamentos privados mensalistas — um mercado que reage positivamente a uma solução de baixo custo e alta confiabilidade.</p>
+    </article>
+
+    <article class="fit-card">
+      <h3>3. Ajuste do Modelo de Negócios</h3>
+      <p>Viabilidade de cobrança via assinatura mensal acessível (SaaS B2C/B2B) ou taxa de conveniência sobre a automação, custando muito menos que uma única multa de trânsito ou uma mensalidade de garagem privada.</p>
+    </article>
+  </div>
+
+  <footer>
+    Estaciona Fácil · Value Proposition Canvas elaborado com base nas diretrizes do TP2 e nas entrevistas com funcionários de escritório de Belo Horizonte.
+  </footer>
+
+</div>
+</body>
+</html>
