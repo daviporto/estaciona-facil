@@ -1,0 +1,295 @@
+/* Estaciona Fácil — início: carteira, atalhos e herói da sessão. */
+
+.balance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--primary-dark) 52%, var(--primary) 100%);
+  box-shadow: var(--shadow-strong);
+}
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+}
+
+.balance-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.balance-label {
+  color: #c9dced;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.balance-value {
+  margin-top: 4px;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.balance-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.balance-actions .btn {
+  flex: 1;
+}
+
+.balance-actions .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+  box-shadow: none;
+}
+
+.balance-actions .btn-green {
+  box-shadow: none;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 104px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11, 37, 69, 0.05);
+}
+
+.quick-card .quick-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.quick-card .quick-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quick-card strong {
+  font-size: 0.84rem;
+}
+
+.quick-card span {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.session-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #0b2545 0%, #123b62 60%, #157a5b 100%);
+  box-shadow: var(--shadow-strong);
+}
+
+.session-hero.is-empty {
+  background: #fff;
+  color: var(--ink);
+  border: 1px dashed #c7d5e5;
+  box-shadow: none;
+}
+
+.session-hero::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -110px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+}
+
+.session-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e8f7f1;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.live-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #63e6b0;
+  box-shadow: 0 0 0 0 rgba(99, 230, 176, 0.6);
+  animation: pulse 1.8s infinite;
+}
+
+.session-hero h2 {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.session-hero.is-empty h2 {
+  color: var(--ink);
+}
+
+.session-hero p {
+  position: relative;
+  z-index: 1;
+  margin-top: 3px;
+  color: #c9dced;
+  font-size: 0.78rem;
+}
+
+.session-hero.is-empty p {
+  color: var(--muted);
+}
+
+.countdown {
+  position: relative;
+  z-index: 1;
+  margin: 14px 0 2px;
+  font-size: clamp(2.3rem, 12vw, 3.2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.countdown-label {
+  position: relative;
+  z-index: 1;
+  color: #b9cfe6;
+  font-size: 0.7rem;
+}
+
+.session-meta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.meta-box {
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.meta-box span {
+  display: block;
+  color: #b9cfe6;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meta-box strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+}
+
+.session-actions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.session-actions .btn {
+  min-height: 42px;
+}
+
+.session-hero.is-empty .session-actions {
+  grid-template-columns: 1fr;
+}
+
+.session-hero .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.session-hero .btn-danger {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(194, 69, 63, 0.22);
+  color: #ffd9d6;
+}
+
+.session-hero.is-empty .btn-primary {
+  width: 100%;
+}
+
+.live-pill > svg,
+.demo-hint > svg {
+  width: 15px;
+  height: 15px;
+}

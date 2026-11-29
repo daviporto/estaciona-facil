@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="description" content="Estaciona Fácil: renovação automática do estacionamento rotativo de Belo Horizonte.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Estaciona Fácil">
+  <link rel="manifest" href="/app/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/app/icon-192.png">
+  <link rel="apple-touch-icon" href="/app/icon-192.png">
+
+  <link rel="stylesheet" href="/app/css/tokens.css">
+  <link rel="stylesheet" href="/app/css/layout.css">
+  <link rel="stylesheet" href="/app/css/components.css">
+  <link rel="stylesheet" href="/app/css/home.css">
+  <link rel="stylesheet" href="/app/css/auth.css">
+  <link rel="stylesheet" href="/app/css/areas.css">
+  <link rel="stylesheet" href="/app/css/session.css">
+  <link rel="stylesheet" href="/app/css/account.css">
+  <link rel="stylesheet" href="/app/css/utilities.css">
+  <title>Estaciona Fácil</title>
+</head>
+<body>
+  <div id="offline-banner" class="offline-banner" hidden>
+    Você está offline. O app continua aberto, mas as ações precisam de conexão.
+  </div>
+
+  <div class="shell">
+    <header id="topbar" class="topbar" hidden>
+      <button class="brand" type="button" data-action="nav" data-route="home" aria-label="Ir para o início">
+        <span class="logo-mark" aria-hidden="true">P</span>
+        <span class="brand-name">Estaciona Fácil</span>
+      </button>
+      <button class="icon-btn bell" type="button" data-action="nav" data-route="notificacoes" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <span id="bell-badge" class="badge-dot" hidden></span>
+      </button>
+    </header>
+
+    <main id="app" class="app" aria-live="polite">
+      <section class="splash">
+        <span class="logo-mark logo-mark-lg" aria-hidden="true">P</span>
+        <p>Carregando seu estacionamento…</p>
+        <div class="spinner" aria-label="Carregando"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav id="bottom-nav" class="bottom-nav" hidden aria-label="Navegação principal">
+    <button class="nav-item" type="button" data-action="nav" data-route="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Início</span>
+    </button>
+    <button class="nav-item" type="button" data-action="nav" data-route="areas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span>Mapa</span>
+    </button>
+    <button class="nav-item" type="button" data-action="nav" data-route="sessao">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14"/><path d="m6 17 1.5-6h9L18 17"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>
+      <span>Sessão</span>
+      <i id="nav-session-dot" class="nav-dot" hidden></i>
+    </button>
+    <button class="nav-item" type="button" data-action="nav" data-route="carteira">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M16 12h4"/><circle cx="16.5" cy="12" r=".7"/></svg>
+      <span>Carteira</span>
+    </button>
+    <button class="nav-item" type="button" data-action="nav" data-route="perfil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Perfil</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
+  <div id="modal-root"></div>
+
+  <noscript>
+    <p class="noscript">Ative o JavaScript para usar o Estaciona Fácil.</p>
+  </noscript>
+
+  <script type="module" src="/app/app.js"></script>
+</body>
+</html>

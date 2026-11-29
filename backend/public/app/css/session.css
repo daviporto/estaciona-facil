@@ -1,0 +1,63 @@
+/* Estaciona Fácil — detalhe da sessão e histórico. */
+
+.session-page .session-hero {
+  margin-bottom: 12px;
+}
+
+.detail-list {
+  display: grid;
+  gap: 0;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.detail-row:first-child {
+  border-top: 0;
+}
+
+.detail-row span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.detail-row strong {
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.event-list {
+  display: grid;
+  gap: 10px;
+}
+
+.event-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.event-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.event-row strong {
+  display: block;
+  font-size: 0.76rem;
+}
+
+.event-row span {
+  color: var(--muted);
+  font-size: 0.68rem;
+}

@@ -1,6 +1,6 @@
-# Estaciona Fácil — Backend MVP Plan
+# Estaciona Fácil — Backend MVP + Android PWA Plan
 
-> Status: implemented in `backend/`. Test suite: 81 tests, 328 assertions, 95.7% line coverage, Pint clean.
+> Status: implemented in `backend/` and `backend/public/app/`. Test suite: 83 tests, 361 assertions, 95.7% line coverage, Pint clean.
 
 ## 1. Product context
 
@@ -19,7 +19,7 @@ Reference pattern: `/home/davi/PhpstormProjects/tp-testes/backend` — Laravel 1
 
 | Topic | Decision |
 |---|---|
-| Location | `backend/` inside `estaciona-facil`; docs untouched; no frontend in this phase. |
+| Location | `backend/` inside `estaciona-facil`; docs untouched. The Android PWA is served by the backend from `public/app/`, with no separate frontend server or build step. |
 | Stack | PHP 8.4 in Docker, Laravel 13, Sanctum 4, PHPUnit 12, MySQL 8.4 dev, SQLite `:memory:` tests, Laravel scheduler. |
 | Environment | Host PHP lacks `mbstring`/`curl`/`dom`/PDO drivers, so all PHP/composer/artisan/test commands run through Docker. |
 | Scaffold | Tracked skeleton of the reference backend, with the optativas/avaliações domain removed and `User`/routes/config rewritten. |
@@ -35,7 +35,7 @@ Reference pattern: `/home/davi/PhpstormProjects/tp-testes/backend` — Laravel 1
 ## 3. Architecture
 
 ```
-Futuro frontend Vue/Quasar
+PWA Android (servida em /app/)
         │ Bearer token (start/stop/top-up; renewal needs no client)
         ▼
 routes/api.php
@@ -253,6 +253,21 @@ All raw JSON; timestamps ISO-8601; money in cents; paginated lists use the Larav
 
 Detailed examples and error codes: [`docs/api.md`](docs/api.md).
 
+### 7.1 Android PWA (phase 2, implemented)
+
+The driver app is a buildless PWA served by Laravel from `backend/public/app/`:
+
+- `index.html`, `manifest.json`, `sw.js`, PNG icons, modular CSS under `css/` (tokens, layout, components, home, auth, areas, session, account, utilities) and modular JS under `js/core`, `js/services`, `js/ui` and `js/actions.js`.
+- Screens: login/register, home (wallet, active session countdown, shortcuts), areas/map with mock occupancy, session detail/renew/end, wallet/top-up, notifications and profile/vehicles.
+- Same-origin API, Sanctum bearer token stored in `localStorage`; 401 clears the session.
+- Service worker caches only the app shell; `/api/*` always goes to the network.
+- `beforeinstallprompt` drives an install button; Android installation requires HTTPS or localhost.
+- `adb reverse tcp:8000 tcp:8000` lets a USB-connected Android phone open `http://localhost:8000/app/` as a secure context for PWA testing.
+- `GET /` redirects to `/app/`; `routes/web.php` handles the redirect.
+- Auto-renewal remains entirely server-side; the PWA only displays state and notifications.
+- No admin UI in this phase.
+
+
 ## 8. Tests and quality
 
 Unit:
@@ -269,7 +284,7 @@ Feature:
 - `RotativoCommandTest`: window, idempotency, 2h/5h multi-renewal, insufficient balance, external failure, warnings, expiry.
 - `NotificacaoTest`, `AdminTest`.
 
-Current result: **81 tests, 328 assertions, 95.7% line coverage**, Pint clean. CI workflow at `.github/workflows/backend-tests.yml` runs tests/coverage when the repo is pushed to GitHub.
+Current result: **83 tests, 361 assertions, 95.7% line coverage**, Pint clean. CI workflow at `.github/workflows/backend-tests.yml` runs tests/coverage when the repo is pushed to GitHub. The PWA was also exercised in headless Chrome: manifest valid, service worker registered, login, dashboard, map, start-session modal and session start all rendered without console errors.
 
 ## 9. Implementation steps (completed)
 
@@ -279,6 +294,7 @@ Current result: **81 tests, 328 assertions, 95.7% line coverage**, Pint clean. C
 3. Implemented auth, wallet, vehicles, areas, sessions, notifications, admin.
 4. Implemented mock rotativo contract and per-period auto-renewal command.
 5. Added tests, docs, CI, and ran the Docker end-to-end flow.
+6. Added the buildless Android PWA in `public/app/` with login, map, wallet, session, notifications and profile screens; validated manifest, service worker, mobile layout, and start/end flows in headless Chrome.
 
 ## 10. Acceptance criteria
 
@@ -289,7 +305,8 @@ Current result: **81 tests, 328 assertions, 95.7% line coverage**, Pint clean. C
 - [x] Renewal 10 min before expiry, full period, early renewal preserves time.
 - [x] Insufficient balance, duplicate active session, invalid plate, out-of-hours, foreign resources and admin 403 behave as specified.
 - [x] Mock failures return 502 without money movement; renewal failures pause/retry per rules.
-- [x] 81 tests pass; coverage 95.7%; Pint clean; no real external calls.
+- [x] 83 tests pass; coverage 95.7%; Pint clean; no real external calls.
+- [x] PWA is served at `/app/`, has a valid manifest/service worker, and covers login, map, wallet, session, notifications and profile on a mobile viewport.
 - [x] `plan.md`, `backend/README.md`, `docs/api.md`, `.env.example`, CI workflow present.
 
 ## 11. Out of scope / follow-ups
@@ -297,7 +314,7 @@ Current result: **81 tests, 328 assertions, 95.7% line coverage**, Pint clean. C
 - Real Prodabel/BHTrans integration, official credentials/codes/tariffs.
 - Real payments/PSP, refunds, invoices, auto top-up.
 - Push/email/SMS/WhatsApp notifications.
-- Vue/Quasar frontend (next phase; this API is its contract).
+- App nativo Android (Kotlin/Java), Vue/Quasar or app-store packaging; the Android PWA is already delivered. A separate admin web UI is also future work.
 - Crowdsourced/predictive map, live vacancy feed, geofencing, mobile offline queue.
 - Fines/Detran/towing/monthly plans/B2B.
 - Password reset, email verification, 2FA, social login, vehicle transfer.

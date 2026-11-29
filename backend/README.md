@@ -11,6 +11,7 @@ API Laravel 13 para o **Estaciona Fácil**, uma plataforma de automação do est
 - PHPUnit 12, Laravel Pint
 - Laravel Scheduler (serviço `scheduler` do Compose) rodando `rotativo:processar` a cada minuto
 - Docker + Docker Compose
+- PWA mobile-first em HTML/CSS/JS puro (sem build)
 
 > O PHP da máquina host pode não ter as extensões necessárias. Todos os comandos abaixo assumem execução via Docker.
 
@@ -43,6 +44,32 @@ Se a porta 8000 estiver ocupada, altere `APP_PORT` no `.env`. O `COMPOSE_PROJECT
 | Motorista | `motorista@estacionafacil.test` | `password` |
 
 O motorista demo já tem uma carteira com R$ 50,00 e dois veículos (`ABC1D23` e `DEF5678`).
+
+## App Android (PWA)
+
+O app do motorista é uma **PWA sem build**, feita com HTML/CSS/JS puro e servida pelo próprio Laravel em `/app/`. Não precisa de Node, Android Studio, APK ou loja de aplicativos.
+
+- Abra `http://localhost:8000/app/`; a raiz `/` também redireciona para o app.
+- Entre com a conta demo (`motorista@estacionafacil.test` / `password`).
+- Telas: login/cadastro, início com sessão e contagem regressiva, mapa de áreas com ocupação mock, detalhe/renovação/encerramento da sessão, carteira, notificações e perfil com veículos.
+- O app usa o mesmo domínio da API, então não há CORS no caminho normal.
+- Arquivos: `public/app/index.html`, `manifest.json`, `sw.js`, ícones, CSS em `css/` (tokens, layout, componentes, home, auth, áreas, sessão, conta, utilidades) e JS em `js/` (core, services, ui e actions).
+- Estrutura detalhada e convenções: [`public/app/README.md`](public/app/README.md).
+
+### Instalar no Android
+
+No Chrome Android, abra o app e use **menu ⋮ → Instalar app** (ou “Adicionar à tela inicial”). A instalação completa e o service worker exigem **HTTPS ou localhost**.
+
+Para testar em um celular físico via USB, faça o encaminhamento da porta e abra o app pelo `localhost` do aparelho:
+
+```bash
+adb reverse tcp:8000 tcp:8000
+# no Chrome do Android: http://localhost:8000/app/
+```
+
+Em uma rede local usando `http://192.168.x.x:8000`, o app abre normalmente, mas o Chrome pode bloquear a instalação e o modo offline. Para produção, publique atrás de HTTPS. O service worker guarda apenas o shell do app; chamadas de API continuam exigindo rede.
+
+A renovação automática continua acontecendo no backend: o app só exibe o estado e as notificações.
 
 ## Fluxo principal
 
@@ -156,6 +183,8 @@ database/
 routes/
   api.php                                  # endpoints
   console.php                              # agendamento do rotativo:processar
+  web.php                                  # redireciona / para /app/
+public/app/                                # PWA Android (HTML, CSS modular, JS modular)
 tests/
   Unit/ Feature/
 ```
@@ -174,14 +203,14 @@ tests/
 
 A suíte cobre autenticação, carteira, veículos, mapa, início/renovação/encerramento de sessão, falhas do mock, comando de renovação automática (2h e 5h), notificações e administração.
 
-Estado atual: **81 testes, 328 asserções, 95,7% de cobertura de linhas**, Pint limpo.
+Estado atual: **83 testes, 361 asserções, 95,7% de cobertura de linhas**, Pint limpo.
 
 ## Fora do escopo deste MVP
 
 - Integração real com Prodabel/BHTrans e credenciais oficiais
 - Pagamento real (Pix/cartão/PSP), estorno, nota fiscal e recarga automática
 - Notificações push/e-mail/SMS/WhatsApp
-- Frontend Vue/Quasar
+- App nativo Android (Kotlin/Java), Vue/Quasar ou publicação em loja; a PWA já cobre o uso no Android
 - Mapa colaborativo/preditivo e feed real de vagas
 - Multas, Detran, reboque, planos mensais e B2B
 - Recuperação de senha, verificação de e-mail, 2FA, transferência de veículo

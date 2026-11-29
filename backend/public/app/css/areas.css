@@ -1,0 +1,157 @@
+/* Estaciona Fácil — mapa de áreas e ocupação. */
+
+.location-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.location-bar p {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.area-card {
+  padding: 16px;
+}
+
+.area-card + .area-card {
+  margin-top: 10px;
+}
+
+.area-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-blue {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.badge-green {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.badge-orange {
+  background: var(--orange-soft);
+  color: #a96411;
+}
+
+.badge-mock {
+  border: 1px dashed #c7d5e5;
+  background: transparent;
+  color: var(--muted);
+}
+
+.distance {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.area-card h3 {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+.area-card .area-sub {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.73rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.occupancy {
+  margin-top: 13px;
+}
+
+.occupancy-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.occupancy-row strong {
+  font-size: 0.76rem;
+}
+
+.occupancy-row span {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.bar {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8eef5;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.bar > span.warn {
+  background: var(--orange);
+}
+
+.bar > span.full {
+  background: var(--red);
+}
+
+.area-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.price strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.price small {
+  color: var(--muted);
+  font-size: 0.67rem;
+}

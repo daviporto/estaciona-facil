@@ -1,0 +1,53 @@
+{
+  "id": "/app/",
+  "name": "Estaciona Fácil",
+  "short_name": "Estaciona",
+  "description": "Renovação automática e mapa do estacionamento rotativo de Belo Horizonte.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "portrait",
+  "background_color": "#eef3f9",
+  "theme_color": "#0b2545",
+  "categories": ["navigation", "travel"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buscar vaga",
+      "short_name": "Mapa",
+      "description": "Ver áreas próximas",
+      "url": "/app/#/areas",
+      "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Minha sessão",
+      "short_name": "Sessão",
+      "description": "Acompanhar o rotativo ativo",
+      "url": "/app/#/sessao",
+      "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

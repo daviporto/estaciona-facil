@@ -1,0 +1,93 @@
+/* Estaciona Fácil — login e cadastro. */
+
+.auth {
+  padding: 14px 0 20px;
+}
+
+.auth-hero {
+  padding: 18px 4px 22px;
+}
+
+.auth-hero .logo-mark {
+  margin-bottom: 20px;
+}
+
+.auth-hero h1 {
+  max-width: 350px;
+  font-size: clamp(1.85rem, 8vw, 2.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.auth-hero h1 em {
+  color: var(--primary);
+  font-style: normal;
+}
+
+.auth-hero p {
+  max-width: 420px;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.auth-card {
+  padding: 16px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 13px;
+  background: #edf2f8;
+}
+
+.segmented button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  color: var(--primary-dark);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.08);
+}
+
+.auth-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.demo-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.demo-hint strong {
+  font-weight: 800;
+}
+
+.feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
